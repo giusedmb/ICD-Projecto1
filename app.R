@@ -117,14 +117,6 @@ sv_light <- "
   --sky-tint:#e9effb; --sky:#97abee; --sky-ink:#3b5bd6;
   --rose-tint:#fbeeed; --rose-glow:#f6d9d6; --butter-tint:#faf0d8; --butter-ink:#7f5a0c;
   --shadow-card:0 1px 2px #1515150a;"
-sv_dark <- "
-  --canvas:#0e0e0f; --surface:#18181a; --surface-sunken:#222225; --line:#2b2b2f;
-  --ink:#f3f3f1; --ink-secondary:#d0d0cd; --ink-muted:#9c9c99; --inverse:#f3f3f1; --on-inverse:#151515;
-  --mint-tint:#15231a; --mint-glow:#1f3a24; --mint-soft:#24402a; --mint-ink:#a8e39c;
-  --peach-tint:#2a1c12; --peach-glow:#4a2c14; --peach-ink:#f6c08a;
-  --sky-tint:#151b2b; --sky:#a3b5f3; --sky-ink:#8ea6ff;
-  --rose-tint:#28181a; --rose-glow:#3a2022; --butter-tint:#282214; --butter-ink:#efcb75;
-  --shadow-card:0 1px 2px #00000066;"
 sv_rules <- "
 body { background: var(--canvas); color: var(--ink); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 .bslib-page-sidebar > .navbar, .bslib-page-title { background: transparent; }
@@ -169,18 +161,17 @@ table thead th { font: 500 11px/14px 'Figtree', system-ui, sans-serif; letter-sp
 table td { border-color: var(--line); }
 h5 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 16px; color: var(--ink); }
 "
-sv_css <- paste0(":root {", sv_light, "}\n@media (prefers-color-scheme: dark) { :root {", sv_dark, "} }\n", sv_rules)
-sv_theme_js <- "document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');"
+sv_css <- paste0(":root {", sv_light, "}\n", sv_rules)
+
 
 ui <- page_sidebar(
   title = tags$div(tags$div(class = "sv-over", "Decision support"),
                    tags$h1(class = "sv-greeting-name", "Emergency triage"),
                    tags$p(class = "sv-greeting-sub", "Exact inference (FCA) and association rules for the first minutes of a case")),
   window_title = "Emergency triage - decision support",
-  theme = bs_theme(version = 5, primary = "#151515",
+  theme = bs_theme(version = 5, bg = "#f4f4f1", fg = "#151515", primary = "#151515",
                    base_font = c("Figtree", "system-ui", "sans-serif")),
   tags$head(tags$link(rel = "stylesheet", href = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap"),
-            tags$script(HTML(sv_theme_js)),
             tags$style(HTML(sv_css))),
   sidebar = sidebar(
     width = 340,
