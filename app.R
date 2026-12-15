@@ -110,56 +110,104 @@ recommend_v2 <- function(pos, sbp, lactate, wbc) {
 }
 
 sv_light <- "
-  --canvas:#f4f4f1; --surface:#ffffff; --surface-sunken:#efefec; --line:#e6e6e2;
+  --canvas:#f4f4f1; --surface:#ffffff; --surface-sunken:#efefec; --line:#e6e6e2; --line-strong:#7a7a76;
   --ink:#151515; --ink-secondary:#3d3d3b; --ink-muted:#686865; --inverse:#1b1b1d; --on-inverse:#ffffff;
   --mint-tint:#e6f3e1; --mint-glow:#c9e8bf; --mint-soft:#d3ecca; --mint-ink:#336b2f;
   --peach-tint:#fbe7d7; --peach-glow:#f6c896; --peach-ink:#94500f;
-  --sky-tint:#e9effb; --sky:#97abee; --sky-ink:#3b5bd6;
-  --rose-tint:#fbeeed; --rose-glow:#f6d9d6; --butter-tint:#faf0d8; --butter-ink:#7f5a0c;
-  --shadow-card:0 1px 2px #1515150a;"
+  --sky-tint:#e9effb; --sky:#97abee; --sky-ink:#3b5bd6; --sky-ink-strong:#2f4bb8;
+  --rose-tint:#fbeeed; --rose-glow:#f6d9d6; --rose-ink:#9a2b22; --butter-tint:#faf0d8; --butter-glow:#f3dc9e; --butter-ink:#7f5a0c;
+  --focus:#2f4bb8; --shadow-card:0 1px 2px #1515150a;"
+# text always sits on solid colours (contrast checked), gradients only as decoration
 sv_rules <- "
-body { background: var(--canvas); color: var(--ink); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+body { background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 .bslib-page-sidebar > .navbar, .bslib-page-title { background: transparent; }
-.sv-greeting-name { margin: 0; font: 600 32px/36px 'Figtree', system-ui, sans-serif; letter-spacing: -.03em; color: var(--ink); }
-.sv-greeting-sub { margin: 4px 0 0; font: 400 14px/20px 'Figtree', system-ui, sans-serif; color: var(--ink-muted); letter-spacing: 0; }
-.sv-over { font: 500 11px/14px 'Figtree', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.sv-greeting-name { margin: 0; font: 600 32px/40px 'Figtree', system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.sv-greeting-sub { margin: 4px 0 0; font: 400 16px/24px 'Figtree', system-ui, sans-serif; color: var(--ink-secondary); }
+.sv-over { font: 600 13px/18px 'Figtree', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-secondary); }
 .card, .sv-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-card); color: var(--ink); }
 .bslib-sidebar-layout > .sidebar { background: var(--surface); border-right: 1px solid var(--line); color: var(--ink); }
-.control-label, label { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
-.form-check-label { font-size: 14px; font-weight: 400; color: var(--ink-secondary); }
-.form-control, .selectize-input, .selectize-dropdown { border-radius: 10px; background: var(--surface-sunken); border: 1px solid transparent; color: var(--ink); }
-.form-control:focus { border-color: var(--sky-ink); box-shadow: none; background: var(--surface-sunken); color: var(--ink); }
-.nav-tabs { border-bottom: none; gap: 4px; }
-.nav-tabs .nav-link { color: var(--ink-muted); border: none; border-radius: 10px; font-size: 14px; font-weight: 500; background: transparent; }
-.nav-tabs .nav-link.active { background: var(--surface-sunken); color: var(--ink); }
-.sv-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.control-label, .shiny-input-container > label { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.shiny-input-checkboxgroup > .control-label { font-size: 16px; margin-top: 8px; }
+.sv-hint { display: block; font-size: 14px; font-weight: 400; color: var(--ink-secondary); }
+.checkbox { margin: 0; }
+.checkbox label { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px; margin: 0 -8px; border-radius: 10px; font-size: 16px; font-weight: 400; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.checkbox label:hover { background: var(--surface-sunken); }
+.checkbox input[type=checkbox] { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--ink); }
+.form-control, .selectize-input, .form-select { min-height: 44px; border-radius: 10px; background: var(--surface-sunken); border: 1px solid var(--line-strong); color: var(--ink); font-size: 16px; }
+.selectize-input { display: flex; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+.selectize-input > input { font-size: 16px; color: var(--ink); }
+.selectize-dropdown, .selectize-dropdown .option { font-size: 16px; color: var(--ink); background: var(--surface); }
+.selectize-dropdown .option { padding: 8px 12px; }
+.selectize-dropdown .active { background: var(--sky-tint); color: var(--ink); }
+.form-control::placeholder { color: var(--ink-muted); opacity: 1; }
+.form-control:focus, .selectize-input.focus, .form-select:focus { border-color: var(--focus); background: var(--surface); color: var(--ink); box-shadow: 0 0 0 3px var(--focus); outline: none; }
+.form-control:disabled, .selectize-control.disabled .selectize-input { background: var(--surface-sunken); color: var(--ink-muted); border-style: dashed; opacity: 1; }
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
+.checkbox input[type=checkbox]:focus-visible { outline-offset: 3px; }
+.collapse-toggle { min-width: 40px; min-height: 40px; color: var(--ink) !important; }
+.nav-tabs { border-bottom: none; gap: 4px; flex-wrap: wrap; }
+.nav-tabs .nav-link { min-height: 44px; display: flex; align-items: center; color: var(--ink-secondary); border: none; border-radius: 10px; font-size: 16px; font-weight: 500; background: transparent; }
+.nav-tabs .nav-link:hover { color: var(--ink); background: var(--surface-sunken); }
+.nav-tabs .nav-link.active { background: var(--surface-sunken); color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--ink); }
+.sv-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 8px 0 20px; isolation: isolate; }
 @media (max-width: 700px) { .sv-metrics { grid-template-columns: 1fr; } }
-.sv-metric { padding: 16px 20px; min-height: 132px; display: flex; flex-direction: column; }
-.sv-metric-label { font: 500 14px/20px 'Figtree', system-ui, sans-serif; color: var(--ink); margin-bottom: 8px; }
+.sv-metric { position: relative; padding: 16px 20px; min-height: 132px; display: flex; flex-direction: column; }
+.sv-metric-label { font: 600 16px/22px 'Figtree', system-ui, sans-serif; color: var(--ink); margin-bottom: 8px; }
 .sv-metric-number { font: 500 40px/44px 'Figtree', system-ui, sans-serif; letter-spacing: -.03em; color: var(--ink); }
-.sv-metric-unit { font: 400 12px/16px 'Figtree', system-ui, sans-serif; color: var(--ink-muted); margin-top: 4px; }
-.sv-aura-mint, .sv-aura-peach, .sv-aura-rose { border-color: transparent; }
-.sv-aura-mint { background: radial-gradient(120% 95% at 22% 34%, var(--mint-glow) 0%, var(--mint-tint) 46%, var(--surface) 100%); }
-.sv-aura-peach { background: radial-gradient(85% 75% at 50% 58%, var(--peach-glow) 0%, var(--peach-tint) 55%, var(--surface) 100%); }
-.sv-aura-rose { background: radial-gradient(110% 100% at 50% 78%, var(--rose-glow) 0%, var(--rose-tint) 55%, var(--surface) 100%); }
-.sv-aura-mint .sv-metric-unit, .sv-aura-peach .sv-metric-unit, .sv-aura-rose .sv-metric-unit { color: var(--ink-secondary); }
-.sv-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font: 500 12px/16px 'Figtree', system-ui, sans-serif; background: var(--surface-sunken); color: var(--ink-secondary); white-space: nowrap; }
-.sv-pill-sky { background: var(--sky-tint); color: var(--sky-ink); }
-.sv-pill-mint { background: var(--mint-soft); color: var(--mint-ink); }
-.sv-alert { display: flex; gap: 12px; align-items: flex-start; border-radius: 16px; padding: 14px 18px; margin-bottom: 12px; font-size: 14px; color: var(--ink); border: 1px solid transparent; }
-.sv-alert .sv-tag { display: block; margin-bottom: 2px; font: 500 11px/14px 'Figtree', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-.sv-rose { background: radial-gradient(110% 100% at 50% 78%, var(--rose-glow) 0%, var(--rose-tint) 55%, var(--surface) 100%); }
-.sv-rose .sv-tag { color: var(--ink-secondary); }
-.sv-peach { background: radial-gradient(85% 75% at 50% 58%, var(--peach-glow) 0%, var(--peach-tint) 55%, var(--surface) 100%); }
-.sv-peach .sv-tag { color: var(--peach-ink); }
-.sv-mint { background: radial-gradient(120% 95% at 22% 34%, var(--mint-glow) 0%, var(--mint-tint) 46%, var(--surface) 100%); }
-.sv-mint .sv-tag { color: var(--mint-ink); }
-.sv-butter { background: var(--butter-tint); }
-.sv-butter .sv-tag { color: var(--butter-ink); }
-table { font-size: 14px; color: var(--ink); --bs-table-bg: transparent; --bs-table-color: var(--ink); }
-table thead th { font: 500 11px/14px 'Figtree', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--line); }
-table td { border-color: var(--line); }
-h5 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 16px; color: var(--ink); }
+.sv-metric-unit { font: 400 14px/20px 'Figtree', system-ui, sans-serif; color: var(--ink-secondary); margin-top: 4px; }
+.sv-aura-mint, .sv-aura-rose { border-width: 2px; }
+.sv-aura-mint { border-color: var(--mint-ink); }
+.sv-aura-rose { border-color: var(--rose-ink); }
+.sv-aura-mint::before, .sv-aura-rose::before { content: ''; position: absolute; inset: -10px; z-index: -1; border-radius: 24px; filter: blur(14px); pointer-events: none; }
+.sv-aura-mint::before { background: radial-gradient(70% 80% at 70% 30%, var(--mint-glow), var(--mint-tint) 60%, transparent 100%); }
+.sv-aura-rose::before { background: radial-gradient(70% 80% at 70% 30%, var(--rose-glow), var(--rose-tint) 60%, transparent 100%); }
+.sv-aura-mint .sv-metric-unit { color: var(--mint-ink); font-weight: 600; }
+.sv-aura-rose .sv-metric-unit { color: var(--rose-ink); font-weight: 600; }
+.sv-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 9999px; font: 600 14px/18px 'Figtree', system-ui, sans-serif; background: var(--surface-sunken); color: var(--ink-secondary); white-space: nowrap; border: 1px solid transparent; }
+.sv-pill-sky { background: var(--sky-tint); color: var(--sky-ink-strong); border-color: var(--sky-ink-strong); }
+.sv-pill-mint { background: var(--mint-tint); color: var(--mint-ink); border-color: var(--mint-ink); }
+.sv-alert { position: relative; display: flex; gap: 12px; align-items: flex-start; border-radius: 16px; padding: 14px 18px 14px 22px; margin-bottom: 12px; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.sv-alert::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
+.sv-alert .sv-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font: 700 15px/1 'Figtree', system-ui, sans-serif; color: var(--on-inverse); margin-top: 1px; }
+.sv-alert .sv-tag { display: block; margin-bottom: 2px; font: 700 13px/18px 'Figtree', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.sv-rose { background: var(--rose-tint); border-color: var(--rose-glow); }
+.sv-rose::before { background: linear-gradient(180deg, var(--rose-ink), var(--rose-ink) 55%, var(--rose-glow)); }
+.sv-rose .sv-tag { color: var(--rose-ink); } .sv-rose .sv-icon { background: var(--rose-ink); }
+.sv-peach { background: var(--peach-tint); border-color: var(--peach-glow); }
+.sv-peach::before { background: linear-gradient(180deg, var(--peach-ink), var(--peach-ink) 55%, var(--peach-glow)); }
+.sv-peach .sv-tag { color: var(--peach-ink); } .sv-peach .sv-icon { background: var(--peach-ink); }
+.sv-mint { background: var(--mint-tint); border-color: var(--mint-glow); }
+.sv-mint::before { background: linear-gradient(180deg, var(--mint-ink), var(--mint-ink) 55%, var(--mint-glow)); }
+.sv-mint .sv-tag { color: var(--mint-ink); } .sv-mint .sv-icon { background: var(--mint-ink); }
+.sv-butter { background: var(--butter-tint); border-color: var(--butter-glow); }
+.sv-butter::before { background: linear-gradient(180deg, var(--butter-ink), var(--butter-ink) 55%, var(--butter-glow)); }
+.sv-butter .sv-tag { color: var(--butter-ink); } .sv-butter .sv-icon { background: var(--butter-ink); }
+table { font-size: 16px; color: var(--ink); --bs-table-bg: transparent; --bs-table-color: var(--ink); }
+table thead th { font: 700 13px/18px 'Figtree', system-ui, sans-serif !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-secondary) !important; border-bottom: 2px solid var(--line-strong) !important; }
+table td { border-color: var(--line); padding-top: 10px !important; padding-bottom: 10px !important; vertical-align: middle; }
+table.dataTable > tbody > tr.selected > *:first-child { box-shadow: inset 4px 0 0 var(--sky-ink-strong), inset 0 0 0 9999px rgb(var(--dt-row-selected)) !important; }
+.dataTables_wrapper { font-size: 16px; color: var(--ink); overflow-x: auto; }
+table.dataTable td:not(:first-child):not(.dt-right) { overflow-wrap: anywhere; }
+table.dataTable, table.table.dataTable { --dt-row-selected: 233, 239, 251 !important; --dt-row-selected-text: 21, 21, 21 !important; --dt-row-selected-link: 47, 75, 184 !important; }
+.dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter { color: var(--ink-secondary); font-size: 15px; }
+.dataTables_wrapper .dataTables_filter input, .dataTables_wrapper .dataTables_length select { min-height: 40px; }
+.dataTables_wrapper .page-link { min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; color: var(--ink-secondary); }
+.dataTables_wrapper .page-item.active .page-link { background: var(--ink); border-color: var(--ink); color: var(--on-inverse); }
+.dataTables_wrapper .page-item.disabled .page-link { color: var(--ink-muted); background: var(--surface); }
+.tab-pane > .card-body > .html-fill-item { flex: 0 0 auto !important; }
+.dataTables_wrapper .dataTables_info { white-space: normal !important; padding-top: 8px; }
+.dataTables_wrapper .dataTables_paginate .pagination { flex-wrap: wrap; justify-content: flex-start !important; margin-top: 8px; }
+.sv-section { font: 600 20px/28px 'Figtree', system-ui, sans-serif; letter-spacing: -.01em; margin: 24px 0 12px; color: var(--ink); }
+.sv-section:first-child { margin-top: 8px; }
+.sv-caption { font-size: 15px; line-height: 1.5; color: var(--ink-secondary); margin: 0 0 8px; max-width: 70ch; }
+.shiny-text-output { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+.shiny-output-error-validation { color: var(--ink-secondary); font-size: 16px; }
+.recalculating { opacity: .6; }
+.sv-scroll-x { overflow-x: auto; }
+.sv-scroll-x > .shiny-plot-output { min-width: 900px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
 "
 sv_css <- paste0(":root {", sv_light, "}\n", sv_rules)
 
@@ -177,8 +225,8 @@ ui <- page_sidebar(
     width = 340,
     selectInput("case", "Load a triage case", choices = c("empty patient", triage$Case_ID)),
     numericInput("sbp", "Systolic BP (mmHg)", value = 120),
-    numericInput("lactate", "Lactate (mmol/L, empty = not measured)", value = NA),
-    numericInput("wbc", "WBC (10^3/uL, empty = lab values pending)", value = NA),
+    numericInput("lactate", tagList("Lactate (mmol/L)", span(class = "sv-hint", "Leave empty if not measured")), value = NA),
+    numericInput("wbc", tagList("WBC (10^3/uL)", span(class = "sv-hint", "Leave empty if lab values are pending")), value = NA),
     checkboxGroupInput("rf", "Risk factors", choiceNames = short(rf_cols), choiceValues = rf_cols),
     checkboxGroupInput("sym", "Symptoms and signs", choiceNames = short(sym_cols), choiceValues = sym_cols),
     checkboxGroupInput("lab", "Tests", choiceNames = short(lab_cols), choiceValues = lab_cols)
@@ -186,24 +234,34 @@ ui <- page_sidebar(
   navset_card_tab(
     nav_panel("Recommendation",
               uiOutput("summary_cards"),
-              uiOutput("alerts_box"),
+              tags$h2(class = "sv-section", "Alerts and notes"),
+              div(`aria-live` = "polite", uiOutput("alerts_box")),
+              tags$h2(class = "sv-section", "Proposed diagnoses and treatments"),
               tableOutput("rec_table")),
     nav_panel("Activated rules",
-              h5("Probabilistic rules whose premise is in the patient"),
+              tags$h2(class = "sv-section", "Probabilistic rules whose premise is in the patient"),
               DTOutput("rules_table"),
-              h5("Contraindication rules that fired"),
+              tags$h2(class = "sv-section", "Contraindication rules that fired"),
               tableOutput("blocked_table")),
     nav_panel("Similar patients",
+              tags$h2(class = "sv-section", "Historical patients like this one"),
               textOutput("similar_text"),
               DTOutput("similar_table"),
-              plotOutput("similar_plot", height = 300)),
+              tags$h2(class = "sv-section", "Diagnoses of the similar patients"),
+              plotOutput("similar_plot", height = 340)),
     nav_panel("Knowledge map",
               layout_columns(
                 selectInput("unit", "Hospital unit", choices = c("all", sort(unique(meta$Hospital_Unit)))),
                 selectInput("syndrome", "Syndrome", choices = c("all", dx_cols))
               ),
-              visNetwork::visNetworkOutput("rule_graph", height = 450),
-              plotOutput("lattice", height = 450))
+              tags$h2(class = "sv-section", "Rule graph"),
+              tags$p(class = "sv-caption", id = "rule_graph_desc",
+                     "Top 25 rules by lift. Boxes are signs, circles are rules (darker = higher lift), arrows go from the signs to the rule and from the rule to the syndrome. Hover a circle to read the rule. Scroll on the graph or hold the + button to zoom in and read the labels."),
+              div(role = "group", `aria-label` = "Rule graph", `aria-describedby` = "rule_graph_desc",
+                  visNetwork::visNetworkOutput("rule_graph", height = 600)),
+              tags$h2(class = "sv-section", "Lattice of the syndromes"),
+              tags$p(class = "sv-caption", "Each node is a concept, a group of patients with the syndromes they all share. The label lists those syndromes. Lines join a concept to the concepts just above and below it."),
+              div(class = "sv-scroll-x", plotOutput("lattice", height = 720)))
   )
 )
 
@@ -237,14 +295,18 @@ server <- function(input, output, session) {
 
   output$alerts_box <- renderUI({
     notes <- result()$notes
-    if (length(notes) == 0) return(div(class = "sv-alert sv-mint", span(class = "sv-tag", "Alerts"), "No alerts"))
+    row <- function(cls, icon, tag, n) {
+      div(class = paste("sv-alert", cls), span(class = "sv-icon", `aria-hidden` = "true", icon),
+          div(span(class = "sv-tag", tag), n))
+    }
+    if (length(notes) == 0) return(row("sv-mint", "\u2713", "Alerts", "No alerts"))
     tagList(lapply(notes, function(n) {
       if (grepl("CONTRA|INCONSISTENT|PERFUSION", n)) {
-        div(class = "sv-alert sv-rose", span(class = "sv-tag", "Alert"), n)
+        row("sv-rose", "!", "Alert", n)
       } else if (grepl("^Next signs", n)) {
-        div(class = "sv-alert sv-butter", span(class = "sv-tag", "Suggestion"), n)
+        row("sv-butter", "?", "Suggestion", n)
       } else {
-        div(class = "sv-alert sv-peach", span(class = "sv-tag", "Attention"), n)
+        row("sv-peach", "i", "Attention", n)
       }
     }))
   })
@@ -261,7 +323,7 @@ server <- function(input, output, session) {
     div(class = "sv-metrics",
         card("Similar patients", format(r$extent, big.mark = ","), "historical patients with all the items"),
         card("Proposed", nrow(r$res), "diagnoses and treatments"),
-        card("Alerts", n_alerts, if (n_alerts == 0) "Normal" else "Check before acting",
+        card("Alerts", n_alerts, if (n_alerts == 0) "\u2713 Normal" else "! Check before acting",
              if (n_alerts == 0) "sv-aura-mint" else "sv-aura-rose"))
   })
 
@@ -316,10 +378,10 @@ server <- function(input, output, session) {
     s <- similar()
     if (is.null(s)) return(NULL)
     freq <- colMeans(X_v2[s$idx, dx_cols, drop = FALSE])
-    par(mar = c(4, 14, 1, 1))
+    par(mar = c(4, 16, 1, 1), col.axis = "#151515", col.lab = "#151515", fg = "#3d3d3b")
     barplot(sort(freq), horiz = TRUE, las = 1, names.arg = short(names(sort(freq))),
-            xlab = "share of similar patients", col = "#97abee", border = NA)
-  })
+            xlab = "share of similar patients", col = "#3b5bd6", border = NA)
+  }, res = 96, alt = "Horizontal bar chart: share of the similar patients that have each diagnosis")
 
   unit_rows <- reactive({
     if (input$unit == "all") rep(TRUE, nrow(X_v2)) else meta$Hospital_Unit == input$unit
@@ -332,7 +394,21 @@ server <- function(input, output, session) {
                  appearance = list(lhs = obs_cols, rhs = rhs_items), control = list(verbose = FALSE))
     r <- r[!is.redundant(r)]
     validate(need(length(r) > 0, "No rules for this filter"))
-    plot(head(sort(r, by = "lift"), 25), method = "graph", engine = "htmlwidget")
+    g <- plot(head(sort(r, by = "lift"), 25), method = "graph", engine = "htmlwidget",
+              control = list(itemCol = "#e9effb", nodeCol = grDevices::colorRampPalette(c("#f2a66b", "#fdeee0"))(100)))
+    # only colours and fonts: dark border on every node, readable labels
+    g$x$nodes$color.background <- g$x$nodes$color
+    g$x$nodes$color.border <- "#3d3d3b"
+    g$x$nodes$color <- NULL
+    is_item <- g$x$nodes$shape == "box"
+    g$x$nodes$label[is_item] <- short(g$x$nodes$label[is_item])
+    g |>
+      visNetwork::visNodes(font = list(size = 36, color = "#151515", face = "Figtree"), borderWidth = 1.5,
+                           widthConstraint = list(maximum = 240)) |>
+      visNetwork::visEdges(color = list(color = "#848484")) |>
+      visNetwork::visInteraction(keyboard = list(enabled = TRUE, bindToWindow = FALSE),
+                                 navigationButtons = TRUE) |>
+      htmlwidgets::onRender("function(el) { var s = el.querySelector('select'); if (s) { s.setAttribute('aria-label', 'Highlight one node of the graph'); s.className = 'form-select'; s.style.width = '320px'; s.style.height = '44px'; } }")
   })
 
   output$lattice <- renderPlot({
@@ -342,8 +418,23 @@ server <- function(input, output, session) {
     colnames(d) <- short(colnames(d))
     fc <- FormalContext$new(d)
     fc$find_concepts()
-    fc$concepts$plot(mode = "attributes")
-  })
+    p <- fc$concepts$plot(mode = "attributes")
+    # same plot, only bigger labels with less overlap and darker lines
+    for (k in seq_along(p$layers)) {
+      if (identical(p$layers[[k]]$aes_params$size, 3)) {
+        p$layers[[k]]$aes_params$size <- 3.6
+        p$layers[[k]]$geom_params$force <- 4
+        p$layers[[k]]$geom_params$box.padding <- 0.35
+        p$layers[[k]]$geom_params$max.overlaps <- Inf
+        p$layers[[k]]$geom_params$seed <- 1
+      }
+      if (identical(p$layers[[k]]$aes_params$edge_colour, "gray70")) {
+        p$layers[[k]]$aes_params$edge_colour <- "#8a8a86"
+        p$layers[[k]]$aes_params$edge_alpha <- 1
+      }
+    }
+    p + ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.55, 0.05)))
+  }, res = 96, alt = "Concept lattice of the syndromes: each node is a concept, labels are syndrome names")
 }
 
 shinyApp(ui, server)
