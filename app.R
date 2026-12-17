@@ -38,7 +38,7 @@ make_evidence <- function(pos, sbp, wbc) {
            NO_Thrombocytopenia = !is.na(wbc) && !("LAB_Severe_Thrombocytopenia" %in% pos),
            NO_Prior_Ulcer = !("RF_Prior_Peptic_Ulcer_GI_Bleed" %in% pos),
            NO_Pulmonary_Edema = !("SYM_Pulmonary_Crackles_Edema" %in% pos),
-           NO_Hypotension = is.na(sbp) || sbp >= 90)
+           NO_Hypotension = !is.na(sbp) && sbp >= 90)
   c(pos, names(neg)[neg])
 }
 
@@ -66,12 +66,13 @@ recommend_v2 <- function(pos, sbp, lactate, wbc) {
   notes <- c()
   res <- data.frame(item = character(0), type = character(0), source = character(0))
 
+  extent_size <- sum(rowSums(X_v2[, items, drop = FALSE]) == length(items))
+
   if (incompatible_share(pos) >= 0.5) {
     return(list(res = res, notes = "INCONSISTENT RECORD: signs of unrelated syndromes never seen together, check the data",
-                fired = rules_v2[0], items = items, blocked = alerts[0, ]))
+                fired = rules_v2[0], items = items, blocked = alerts[0, ], extent = extent_size))
   }
 
-  extent_size <- sum(rowSums(X_v2[, items, drop = FALSE]) == length(items))
   fired <- rules_v2[0]
   if (extent_size > 0) {
     S <- Set$new(attributes = fc_v2$attributes)
@@ -91,9 +92,10 @@ recommend_v2 <- function(pos, sbp, lactate, wbc) {
 
   blocked <- alerts[alerts$condition %in% c(pos, out) & alerts$indication %in% c(pos, out) & alerts$blocked %in% safety_recs, ]
   out <- setdiff(out, blocked$blocked)
-  if (nrow(blocked) > 0) notes <- c(notes, paste("CONTRAINDICATED:", paste(short(unique(blocked$blocked)), collapse = ", ")))
+  if (nrow(blocked) > 0) notes <- c(notes, paste("CONTRAINDICATED (never given together in the history):", paste(short(unique(blocked$blocked)), collapse = ", ")))
   if (any(out %in% safety_recs[1:3])) notes <- c(notes, "In the history this treatment is never given with active bleeding, severe thrombocytopenia or prior ulcer")
   if ((!is.na(sbp) && sbp < 90) || (!is.na(lactate) && lactate > 2)) notes <- c(notes, "PERFUSION ALERT: SBP < 90 or lactate > 2")
+  if (is.na(sbp)) notes <- c(notes, "SBP pending, so hypotension is not known")
   if (is.na(lactate)) notes <- c(notes, "Lactate pending")
   if (is.na(wbc)) notes <- c(notes, "Lab values pending, so thrombocytopenia is not known")
   if (length(out) == 0) {
@@ -321,7 +323,7 @@ server <- function(input, output, session) {
           div(class = "sv-metric-unit", unit))
     }
     div(class = "sv-metrics",
-        card("Similar patients", format(r$extent, big.mark = ","), "historical patients with all the items"),
+        card("Exact matches", format(r$extent, big.mark = ","), "historical patients with all the items"),
         card("Proposed", nrow(r$res), "diagnoses and treatments"),
         card("Alerts", n_alerts, if (n_alerts == 0) "\u2713 Normal" else "! Check before acting",
              if (n_alerts == 0) "sv-aura-mint" else "sv-aura-rose"))
