@@ -226,9 +226,9 @@ ui <- page_sidebar(
   sidebar = sidebar(
     width = 340,
     selectInput("case", "Load a triage case", choices = c("empty patient", triage$Case_ID)),
-    numericInput("sbp", "Systolic BP (mmHg)", value = 120),
-    numericInput("lactate", tagList("Lactate (mmol/L)", span(class = "sv-hint", "Leave empty if not measured")), value = NA),
-    numericInput("wbc", tagList("WBC (10^3/uL)", span(class = "sv-hint", "Leave empty if lab values are pending")), value = NA),
+    numericInput("sbp", "Systolic BP (mmHg)", value = 120, min = 0),
+    numericInput("lactate", tagList("Lactate (mmol/L)", span(class = "sv-hint", "Leave empty if not measured")), value = NA, min = 0),
+    numericInput("wbc", tagList("WBC (10^3/uL)", span(class = "sv-hint", "Leave empty if lab values are pending")), value = NA, min = 0),
     checkboxGroupInput("rf", "Risk factors", choiceNames = short(rf_cols), choiceValues = rf_cols),
     checkboxGroupInput("sym", "Symptoms and signs", choiceNames = short(sym_cols), choiceValues = sym_cols),
     checkboxGroupInput("lab", "Tests", choiceNames = short(lab_cols), choiceValues = lab_cols)
@@ -258,7 +258,7 @@ ui <- page_sidebar(
               ),
               tags$h2(class = "sv-section", "Rule graph"),
               tags$p(class = "sv-caption", id = "rule_graph_desc",
-                     "Top 25 rules by lift. Boxes are signs, circles are rules (darker = higher lift), arrows go from the signs to the rule and from the rule to the syndrome. Hover a circle to read the rule. Scroll on the graph or hold the + button to zoom in and read the labels."),
+                     "Top 25 rules by lift. Boxes are signs and syndromes, circles are rules (darker = higher lift), arrows go from the signs to the rule and from the rule to the syndrome. Hover a circle to read the rule. Scroll on the graph or hold the + button to zoom in and read the labels."),
               div(role = "group", `aria-label` = "Rule graph", `aria-describedby` = "rule_graph_desc",
                   visNetwork::visNetworkOutput("rule_graph", height = 600)),
               tags$h2(class = "sv-section", "Lattice of the syndromes"),
@@ -364,7 +364,7 @@ server <- function(input, output, session) {
   output$similar_text <- renderText({
     s <- similar()
     if (is.null(s)) return("Select some items.")
-    if (s$best == s$n) paste(length(s$idx), "historical patients have all the items (extent of the patient).")
+    if (s$best == s$n) paste(length(s$idx), "historical patients have all the items (extent of the patient). The table shows the first 200.")
     else paste("Empty extent. The", length(s$idx), "closest patients share", s$best, "of", s$n, "items.")
   })
 
@@ -416,7 +416,8 @@ server <- function(input, output, session) {
   output$lattice <- renderPlot({
     d <- as.matrix(X_v2[unit_rows(), dx_cols])
     d <- d[, colSums(d) > 0, drop = FALSE]
-    if (input$syndrome != "all" && input$syndrome %in% colnames(d)) d <- d[d[, input$syndrome] == 1, , drop = FALSE]
+    validate(need(input$syndrome == "all" || input$syndrome %in% colnames(d), "No patients with this syndrome in this unit"))
+    if (input$syndrome != "all") d <- d[d[, input$syndrome] == 1, , drop = FALSE]
     colnames(d) <- short(colnames(d))
     fc <- FormalContext$new(d)
     fc$find_concepts()
